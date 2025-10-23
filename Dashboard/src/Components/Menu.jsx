@@ -23,7 +23,7 @@ function Menu() {
         <ul>
           <li>
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/"}
               onClick={() => handleMenuClick(0)}
             >
@@ -36,7 +36,7 @@ function Menu() {
           </li>
           <li>
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/orders"}
               onClick={() => handleMenuClick(1)}
             >
@@ -49,7 +49,7 @@ function Menu() {
           </li>
           <li>
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/holdings"}
               onClick={() => handleMenuClick(2)}
             >
@@ -63,7 +63,7 @@ function Menu() {
           <li>
             {" "}
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/positions"}
               onClick={() => handleMenuClick(3)}
             >
@@ -77,7 +77,7 @@ function Menu() {
           <li>
             {" "}
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/funds"}
               onClick={() => handleMenuClick(4)}
             >
@@ -91,7 +91,7 @@ function Menu() {
           <li>
             {" "}
             <Link
-              class="nav-link active"
+              className="nav-link active"
               to={"/apps"}
               onClick={() => handleMenuClick(5)}
             >
