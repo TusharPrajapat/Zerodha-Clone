@@ -4,7 +4,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const { holdings } = require("../Dashboard/src/data/data");
 const cors = require("cors");
-const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
+const authRoute = require("./Routes/AuthRoute");
 
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
@@ -14,8 +15,18 @@ const PORT = process.env.PORT || 3002;
 const url = process.env.MONGO_URL;
 
 const app = express();
-app.use(cors());
-app.use(bodyParser.json());
+// app.use(cors());
+
+app.use(
+  cors({
+    origin: ["http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
+
+app.use(cookieParser());
+app.use(express.json());
 
 //Temp data store for Holdings
 // app.get("/addHoldings", async (req, res) => {
@@ -218,3 +229,5 @@ app.listen(PORT, () => {
   mongoose.connect(url);
   console.log("DB Connected!");
 });
+
+app.use("/auth", authRoute);
